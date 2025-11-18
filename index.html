@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checklist d'évaluation pour le jury REMN 2025 - Projet Arduino clignotement alterné de 2 LEDs">
+    <meta name="keywords" content="REMN, Certification, Jury, Évaluation, Arduino, LEDs, Médiation numérique, MODE 83, Draguignan">
+    <meta name="author" content="MODE 83 - Espace de médiation numérique - Draguignan">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+    <title>Checklist jury REMN 2025 - évaluation complète projet Arduino 2 LEDs</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- jsPDF pour génération PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        /* ========================================
+           VARIABLES CSS
+        ======================================== */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1e40af;
+            --success-green: #10b981;
+            --warning-yellow: #f59e0b;
+            --error-red: #ef4444;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: var(--text-dark);
+        }
+        
+        /* ========================================
+           CONTAINER PRINCIPAL
+        ======================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+        
+        /* ========================================
+           HEADER
+        ======================================== */
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+        
+        .header .subtitle {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        /* ========================================
+           SECTIONS
+        ======================================== */
+        .section {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title i {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+        
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* ========================================
+           FORMULAIRE - INFORMATIONS
+        ======================================== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group label i {
+            color: var(--primary-blue);
+            font-size: 0.875rem;
+        }
+        
+        .form-group input {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            background: var(--bg-white);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* ========================================
+           QUESTIONS CHECKLIST
+        ======================================== */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .question-item {
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+        
+        .question-item:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .question-item.checked {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: var(--success-green);
+        }
+        
+        /* Case à cocher réelle */
+        .question-checkbox {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border: 2px solid var(--border-light);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            margin-top: 2px;
+        }
+        
+        .question-item:hover .question-checkbox {
+            border-color: var(--primary-blue);
+        }
+        
+        .question-item.checked .question-checkbox {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+        
+        .question-checkbox i {
+            color: white;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .question-item.checked .question-checkbox i {
+            display: block;
+        }
+        
+        .question-content {
+            flex: 1;
+        }
+        
+        .question-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .question-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+        
+        /* ========================================
+           STATISTIQUES
+        ======================================== */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border-light);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* ========================================
+           BARRE DE PROGRESSION
+        ======================================== */
+        .progress-container {
+            margin-top: 1.5rem;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .progress-label span {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .progress-percentage {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: var(--border-light);
+            border-radius: 50px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--success-green) 100%);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        /* ========================================
+           APPRÉCIATION
+        ======================================== */
+        .appreciation-card {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-light);
+            text-align: center;
+        }
+        
+        .appreciation-card.excellent {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success-green);
+        }
+        
+        .appreciation-card.bien {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--primary-blue);
+        }
+        
+        .appreciation-card.insuffisant {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning-yellow);
+        }
+        
+        .appreciation-card.non-acquis {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--error-red);
+        }
+        
+        .appreciation-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .appreciation-card.excellent .appreciation-title {
+            color: var(--success-green);
+        }
+        
+        .appreciation-card.bien .appreciation-title {
+            color: var(--primary-blue);
+        }
+        
+        .appreciation-card.insuffisant .appreciation-title {
+            color: var(--warning-yellow);
+        }
+        
+        .appreciation-card.non-acquis .appreciation-title {
+            color: var(--error-red);
+        }
+        
+        .appreciation-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+        
+        /* ========================================
+           BOUTONS D'ACTION
+        ======================================== */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border-light);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            background: var(--bg-light);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .footer i {
+            color: var(--primary-blue);
+            margin: 0 0.25rem;
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .question-item {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* ========================================
+           IMPRESSION
+        ======================================== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .action-buttons {
+                display: none;
+            }
+        }
+
+        /* =======================================================
+   SCROLLBAR PREMIUM MULTICOLORE ANIMÉ — GOOGLE CHROME
+   Reprend toutes les couleurs de la page
+   ======================================================= */
+
+/* Couleurs de la page */
+:root {
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+}
+
+/* Scrollbar global (Chrome uniquement) */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+/* Fond de la scrollbar */
+::-webkit-scrollbar-track {
+    background: linear-gradient(
+        180deg,
+        var(--blue),
+        var(--blue-dark),
+        var(--green),
+        var(--yellow),
+        var(--red)
+    );
+    background-size: 400% 400%;
+    animation: scrollTrackAnim 12s ease infinite;
+    border-radius: 10px;
+}
+
+/* Curseur (thumb) */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        135deg,
+        var(--green),
+        var(--blue),
+        var(--yellow)
+    );
+    background-size: 300% 300%;
+    animation: scrollThumbAnim 6s linear infinite;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Hover du thumb */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        135deg,
+        var(--yellow),
+        var(--red),
+        var(--blue-dark)
+    );
+    background-size: 300% 300%;
+    animation: scrollThumbAnim 3s linear infinite;
+}
+
+/* ANIMATIONS */
+@keyframes scrollTrackAnim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes scrollThumbAnim {
+    0% { background-position: 0% 50%; box-shadow: 0 0 5px var(--blue); }
+    50% { background-position: 100% 50%; box-shadow: 0 0 12px var(--yellow); }
+    100% { background-position: 0% 50%; box-shadow: 0 0 5px var(--green); }
+}
+
+/* =======================================================
+   BOUTON RETOUR HAUT DE PAGE — VERSION PREMIUM NÉON
+   ======================================================= */
+
+/* Position + style du bouton */
+#btnTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--success-green));
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.7),
+                0 0 22px rgba(16, 185, 129, 0.6);
+    
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999;
+}
+
+/* Bouton visible */
+#btnTop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Effet hover premium */
+#btnTop:hover {
+    transform: translateY(-5px) scale(1.15);
+    box-shadow: 0 0 18px rgba(37, 99, 235, 1),
+                0 0 30px rgba(16, 185, 129, 1);
+}
+
+/* Animation pulsation néon */
+@keyframes pulseNeon {
+    0% {
+        box-shadow: 0 0 10px rgba(37, 99, 235, 0.7),
+                    0 0 18px rgba(16, 185, 129, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 18px rgba(37, 99, 235, 1),
+                    0 0 30px rgba(16, 185, 129, 1);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(37, 99, 235, 0.7),
+                    0 0 18px rgba(16, 185, 129, 0.6);
+    }
+}
+
+#btnTop {
+    animation: pulseNeon 3s infinite ease-in-out;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1><i class="fas fa-clipboard-check"></i> Grille d'évaluation jury REMN 2025</h1>
+            <p>Certification Responsable d'Espace de Médiation Numérique</p>
+            <div class="subtitle">
+                Projet Arduino : Clignotement alterné de 2 LEDs
+            </div>
+            <div class="badge">
+                <i class="fas fa-lightbulb"></i> 22 Questions d'évaluation
+            </div>
+        </div>
+        
+        <!-- SECTION 1 : INFORMATIONS GÉNÉRALES -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                Informations générales
+            </div>
+            <div class="section-subtitle">
+                <i class="fas fa-pen"></i>
+                Remplir les informations sur le jury et le candidat
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="jury1">
+                        <i class="fas fa-user-tie"></i>
+                        Jury 1 (Président)
+                    </label>
+                    <input type="text" id="jury1" placeholder="Nom du premier membre du jury">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jury2">
+                        <i class="fas fa-user-tie"></i>
+                        Jury 2
+                    </label>
+                    <input type="text" id="jury2" placeholder="Nom du deuxième membre du jury">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jury3">
+                        <i class="fas fa-user-tie"></i>
+                        Jury 3 (optionnel)
+                    </label>
+                    <input type="text" id="jury3" placeholder="Nom du troisième membre (si présent)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateEval">
+                        <i class="fas fa-calendar"></i>
+                        Date d'évaluation
+                    </label>
+                    <input type="date" id="dateEval">
+                </div>
+                
+                <div class="form-group">
+                    <label for="candidatNom">
+                        <i class="fas fa-user-graduate"></i>
+                        Nom du candidat
+                    </label>
+                    <input type="text" id="candidatNom" placeholder="Prénom Nom">
+                </div>
+                
+                <div class="form-group">
+                    <label for="candidatStructure">
+                        <i class="fas fa-building"></i>
+                        Structure
+                    </label>
+                    <input type="text" id="candidatStructure" placeholder="MODE 83, Draguignan">
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2 : CHECKLIST DES QUESTIONS -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-tasks"></i>
+                Checklist d'évaluation
+            </div>
+            <div class="section-subtitle">
+                <i class="fas fa-hand-pointer"></i>
+                Cocher les questions maîtrisées par le candidat (22 questions au total)
+            </div>
+            
+            <div class="questions-list" id="questionsList">
+                <!-- Les questions seront générées dynamiquement par JavaScript -->
+            </div>
+        </div>
+        
+        <!-- SECTION 3 : RÉSULTATS -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-chart-line"></i>
+                Résultats de l'évaluation
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value" id="checkedCount">0</div>
+                    <div class="stat-label">Questions validées</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value" id="uncheckedCount">22</div>
+                    <div class="stat-label">Questions restantes</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCount">22</div>
+                    <div class="stat-label">Total questions</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Taux de réussite</span>
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+            
+            <div class="appreciation-card" id="appreciationCard">
+                <div class="appreciation-title" id="appreciationTitle">
+                    En attente d'évaluation
+                </div>
+                <div class="appreciation-text" id="appreciationText">
+                    Commencez à cocher les questions pour voir l'appréciation
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="genererPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                    Générer le rapport PDF
+                </button>
+                
+                <button class="btn btn-secondary" onclick="reinitialiser()">
+                    <i class="fas fa-redo"></i>
+                    Réinitialiser
+                </button>
+                
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    Imprimer
+                </button>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>
+                <i class="fas fa-university"></i>
+                MODE 83 - Centre de formation du numérique et des innovations - Draguignan, France
+            </p>
+            <p style="margin-top: 0.5rem;">
+                <i class="fas fa-calendar-alt"></i>
+                Certification REMN 2025 - Projet Arduino clignotement en alternance de 2 LEDs
+            </p>
+        </div>
+    </div>
+
+    <button id="btnTop" title="Retour haut de page" aria-label="Bouton pour revenir en douceur en haut de la page">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    
+    <script>
+        // ========================================
+        // DONNÉES DES QUESTIONS PAR CATÉGORIE
+        // ========================================
+        const questionsData = [
+            {
+                category: "Présentation générale du projet",
+                questions: [
+                    "Décrivez brièvement votre projet Arduino",
+                    "Pourquoi avez-vous choisi ce projet ?",
+                    "Quels sont les objectifs d'apprentissage de ce projet ?",
+                    "Quelle est la différence entre ce projet et un simple Blink à une LED ?",
+                    "Comment ce projet s'inscrit-il dans une démarche de médiation numérique ?"
+                ]
+            },
+            {
+                category: "Aspects techniques",
+                questions: [
+                    "Quels composants matériels avez-vous utilisés et pourquoi ?",
+                    "Expliquez le câblage du circuit. Comment les composants sont-ils connectés ?",
+                    "Pourquoi utilise-t-on des résistances avec les LEDs ? Comment calculer leur valeur ?",
+                    "Pourquoi avez-vous utilisé les broches 12 et 13 spécifiquement ?",
+                    "Comment l'Arduino est-il alimenté ? Pourrait-on utiliser une autre source d'alimentation ?"
+                ]
+            },
+            {
+                category: "Code et programmation",
+                questions: [
+                    "Expliquez la structure générale de votre programme Arduino (setup() et loop())",
+                    "Expliquez le rôle de chaque ligne de code importante",
+                    "Qu'est-ce que la fonction delay() ? Quels sont ses avantages et inconvénients ?",
+                    "Que signifient HIGH et LOW ? Pourquoi ces valeurs sont-elles inversées pour les deux LEDs ?",
+                    "Comment pourrait-on modifier le code pour changer la vitesse de clignotement ?",
+                    "Quel est le rôle du Serial.begin() et des Serial.println() dans votre code ?"
+                ]
+            },
+            {
+                category: "Approche pédagogique",
+                questions: [
+                    "Comment animeriez-vous un atelier autour de ce projet pour un public débutant ?",
+                    "Quelles évolutions possibles pour ce projet ? Comment le complexifier progressivement ?",
+                    "Quelles difficultés les participants pourraient-ils rencontrer ? Comment les anticiper ?"
+                ]
+            },
+            {
+                category: "Dépannage et maintenance",
+                questions: [
+                    "Que faire si une LED ne s'allume pas du tout ?",
+                    "Comment savoir si un composant (LED, résistance, Arduino) est défectueux ?",
+                    "Que feriez-vous si le projet ne fonctionne pas du tout pendant une démonstration au jury ?"
+                ]
+            }
+        ];
+        
+        // ========================================
+        // VARIABLES GLOBALES
+        // ========================================
+        let checkedQuestions = new Set();
+        const totalQuestions = questionsData.reduce((sum, cat) => sum + cat.questions.length, 0);
+        
+        // ========================================
+        // FONCTION : INITIALISATION
+        // ========================================
+        function initialiser() {
+            genererQuestions();
+            calculerResultats();
+            
+            // Définir la date du jour par défaut
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateEval').value = today;
+        }
+        
+        // ========================================
+        // FONCTION : GÉNÉRER LES QUESTIONS
+        // ========================================
+        function genererQuestions() {
+            const container = document.getElementById('questionsList');
+            container.innerHTML = '';
+            
+            let questionIndex = 0;
+            
+            questionsData.forEach((categoryData) => {
+                categoryData.questions.forEach((questionText) => {
+                    const questionItem = document.createElement('div');
+                    questionItem.className = 'question-item';
+                    questionItem.dataset.index = questionIndex;
+                    
+                    questionItem.innerHTML = `
+                        <div class="question-checkbox" onclick="toggleQuestion(${questionIndex})">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="question-content">
+                            <div class="question-category">${categoryData.category}</div>
+                            <div class="question-text">
+                                <strong>Question ${questionIndex + 1} :</strong> ${questionText}
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(questionItem);
+                    questionIndex++;
+                });
+            });
+        }
+        
+        // ========================================
+        // FONCTION : TOGGLE QUESTION
+        // ========================================
+        function toggleQuestion(index) {
+            const questionItem = document.querySelector(`[data-index="${index}"]`);
+            
+            if (checkedQuestions.has(index)) {
+                checkedQuestions.delete(index);
+                questionItem.classList.remove('checked');
+            } else {
+                checkedQuestions.add(index);
+                questionItem.classList.add('checked');
+            }
+            
+            calculerResultats();
+        }
+        
+        // ========================================
+        // FONCTION : CALCULER RÉSULTATS
+        // ========================================
+        function calculerResultats() {
+            const checked = checkedQuestions.size;
+            const unchecked = totalQuestions - checked;
+            const percentage = Math.round((checked / totalQuestions) * 100);
+            
+            // Mise à jour des statistiques
+            document.getElementById('checkedCount').textContent = checked;
+            document.getElementById('uncheckedCount').textContent = unchecked;
+            document.getElementById('progressPercentage').textContent = percentage + '%';
+            document.getElementById('progressBar').style.width = percentage + '%';
+            
+            // Déterminer l'appréciation
+            const appreciationCard = document.getElementById('appreciationCard');
+            const appreciationTitle = document.getElementById('appreciationTitle');
+            const appreciationText = document.getElementById('appreciationText');
+            
+            // Réinitialiser les classes
+appreciationCard.className = 'appreciation-card';
+
+if (percentage >= 90) {
+    appreciationCard.classList.add('excellent');
+    appreciationTitle.innerHTML = '<i class="fas fa-star"></i> Excellent';
+    appreciationText.textContent = 'Félicitations ! Vous démontrez une maîtrise complète des compétences Arduino. Votre compréhension du code, de l\'électronique et de la logique de programmation est remarquable. Vous êtes capable de concevoir, réaliser et déboguer des projets en autonomie. Les compétences visées sont pleinement validées.';
+} else if (percentage >= 70) {
+    appreciationCard.classList.add('bien');
+    appreciationTitle.innerHTML = '<i class="fas fa-check-circle"></i> Bien';
+    appreciationText.textContent = 'Très bon travail ! Vous avez acquis les compétences essentielles du projet Arduino. Votre compréhension des concepts de base et votre capacité à mettre en œuvre les circuits sont solides. Quelques points peuvent encore être approfondis, mais vous êtes sur la bonne voie. Les compétences sont validées avec succès.';
+} else if (percentage >= 50) {
+    appreciationCard.classList.add('insuffisant');
+    appreciationTitle.innerHTML = '<i class="fas fa-exclamation-circle"></i> Insuffisant';
+    appreciationText.textContent = 'Votre travail montre une compréhension partielle des notions abordées. Certains concepts fondamentaux nécessitent d\'être consolidés. Il est recommandé de revoir les points non maîtrisés, de pratiquer davantage et de solliciter de l\'aide sur les aspects techniques qui posent difficulté. Un accompagnement supplémentaire est nécessaire avant validation.';
+} else {
+    appreciationCard.classList.add('non-acquis');
+    appreciationTitle.innerHTML = '<i class="fas fa-times-circle"></i> Non acquis';
+    appreciationText.textContent = 'Les compétences attendues ne sont pas encore acquises. Il est important de reprendre les bases du projet Arduino : câblage, syntaxe de programmation et logique algorithmique. Un temps d\'apprentissage supplémentaire avec un accompagnement renforcé est indispensable. Ne vous découragez pas, la programmation demande de la pratique et de la persévérance.';
+}
+        }
+        
+        // ========================================
+        // FONCTION : RÉINITIALISER
+        // ========================================
+        function reinitialiser() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toute l\'évaluation ?')) {
+                checkedQuestions.clear();
+                
+                // Décocher toutes les questions
+                document.querySelectorAll('.question-item').forEach(item => {
+                    item.classList.remove('checked');
+                });
+                
+                // Recalculer
+                calculerResultats();
+            }
+        }
+        
+        // ========================================
+        // FONCTION : GÉNÉRER PDF
+        // ========================================
+        function genererPDF() {
+            // Vérifier jsPDF
+            if (typeof window.jspdf === 'undefined') {
+                alert('Erreur : La bibliothèque jsPDF n\'est pas chargée. Veuillez vérifier votre connexion Internet.');
+                return;
+            }
+            
+            // Récupérer les informations
+            const jury1 = document.getElementById('jury1').value || 'Non renseigné';
+            const jury2 = document.getElementById('jury2').value || 'Non renseigné';
+            const jury3 = document.getElementById('jury3').value || 'Non renseigné';
+            const dateEval = document.getElementById('dateEval').value || 'Non renseigné';
+            const candidatNom = document.getElementById('candidatNom').value || 'Non renseigné';
+            const candidatStructure = document.getElementById('candidatStructure').value || 'Non renseigné';
+            
+            const pointsObtenus = checkedQuestions.size;
+            const pointsTotal = totalQuestions;
+            const pourcentage = Math.round((pointsObtenus / pointsTotal) * 100);
+            
+            // Déterminer l'appréciation avec textes détaillés
+            let appreciation, texte;
+            if (pourcentage >= 90) {
+                appreciation = "Excellent";
+                texte = "Félicitations ! Vous démontrez une maîtrise complète des compétences Arduino. Votre compréhension du code, de l'électronique et de la logique de programmation est remarquable. Vous êtes capable de concevoir, réaliser et déboguer des projets en autonomie. Les compétences visées sont pleinement validées.";
+            } else if (pourcentage >= 70) {
+                appreciation = "Bien";
+                texte = "Très bon travail ! Vous avez acquis les compétences essentielles du projet Arduino. Votre compréhension des concepts de base et votre capacité à mettre en œuvre les circuits sont solides. Quelques points peuvent encore être approfondis, mais vous êtes sur la bonne voie. Les compétences sont validées avec succès.";
+            } else if (pourcentage >= 50) {
+                appreciation = "Insuffisant";
+                texte = "Votre travail montre une compréhension partielle des notions abordées. Certains concepts fondamentaux nécessitent d'être consolidés. Il est recommandé de revoir les points non maîtrisés, de pratiquer davantage et de solliciter de l'aide sur les aspects techniques qui posent difficulté. Un accompagnement supplémentaire est nécessaire avant validation.";
+            } else {
+                appreciation = "Non acquis";
+                texte = "Les compétences attendues ne sont pas encore acquises. Il est important de reprendre les bases du projet Arduino : câblage, syntaxe de programmation et logique algorithmique. Un temps d'apprentissage supplémentaire avec un accompagnement renforcé est indispensable. Ne vous découragez pas, la programmation demande de la pratique et de la persévérance.";
+            }
+            
+            // Créer le PDF
+            const jsPDF = window.jspdf.jsPDF;
+            const doc = new jsPDF();
+            
+            let y = 20;
+            const pageHeight = 280;
+            
+            // ========================================
+            // HEADER
+            // ========================================
+            doc.setFillColor(37, 99, 235);
+            doc.rect(0, 0, 210, 45, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(22);
+            doc.setFont(undefined, 'bold');
+            doc.text('RAPPORT D\'ÉVALUATION JURY', 105, 18, { align: 'center' });
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'normal');
+            doc.text('Certification REMN 2025 - Projet Arduino Clignotement 2 LEDs', 105, 27, { align: 'center' });
+            doc.setFontSize(10);
+            doc.text('MODE 83 - Espace de médiation numérique - Draguignan', 105, 34, { align: 'center' });
+            doc.text(`Grille d'évaluation complète - ${totalQuestions} questions`, 105, 40, { align: 'center' });
+            
+            y = 60;
+            doc.setTextColor(0, 0, 0);
+            
+            // ========================================
+            // INFORMATIONS GÉNÉRALES
+            // ========================================
+            doc.setFillColor(249, 250, 251);
+            doc.rect(10, y - 5, 190, 40, 'F');
+            
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('Informations générales', 15, y);
+            y += 10;
+            
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Date d'évaluation : ${formatDate(dateEval)}`, 15, y);
+            y += 6;
+            doc.text(`Candidat : ${candidatNom}`, 15, y);
+            y += 6;
+            doc.text(`Structure : ${candidatStructure}`, 15, y);
+            y += 6;
+            doc.text(`Jury : ${jury1}, ${jury2}${jury3 !== 'Non renseigné' ? ', ' + jury3 : ''}`, 15, y);
+            y += 15;
+            
+            // ========================================
+            // RÉSULTATS
+            // ========================================
+            doc.setFillColor(249, 250, 251);
+            doc.rect(10, y - 5, 190, 40, 'F');
+            
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('Résultats de l\'évaluation', 15, y);
+            y += 10;
+            
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Points obtenus : ${pointsObtenus} / ${pointsTotal}`, 15, y);
+            y += 7;
+            doc.text(`Taux de réussite : ${pourcentage}%`, 15, y);
+            y += 7;
+            
+            // Barre de progression
+            doc.setFillColor(229, 231, 235);
+            doc.rect(15, y - 2, 100, 5, 'F');
+            
+            let barColor;
+            if (pourcentage >= 90) barColor = [16, 185, 129];
+            else if (pourcentage >= 70) barColor = [37, 99, 235];
+            else if (pourcentage >= 50) barColor = [245, 158, 11];
+            else barColor = [239, 68, 68];
+            
+            doc.setFillColor(...barColor);
+            doc.rect(15, y - 2, (pourcentage * 100) / 100, 5, 'F');
+            y += 10;
+            
+            doc.setFont(undefined, 'bold');
+            doc.setFontSize(12);
+            doc.setTextColor(...barColor);
+            doc.text(`Appréciation : ${appreciation}`, 15, y);
+            y += 8;
+            
+            // Afficher le texte détaillé sur plusieurs lignes
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            const splitTexte = doc.splitTextToSize(texte, 180);
+            doc.text(splitTexte, 15, y);
+            y += (splitTexte.length * 5) + 15;
+            
+            // ========================================
+            // DÉTAIL DES QUESTIONS PAR CATÉGORIE
+            // ========================================
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('Détail des questions par catégorie', 15, y);
+            y += 10;
+            
+            let questionIndex = 0;
+            
+            questionsData.forEach((categoryData) => {
+                // Vérifier si on doit créer une nouvelle page
+                if (y > pageHeight - 40) {
+                    doc.addPage();
+                    y = 20;
+                }
+                
+                // Catégorie
+                doc.setFillColor(224, 231, 255);
+                doc.rect(10, y - 5, 190, 8, 'F');
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(37, 99, 235);
+                doc.text(categoryData.category, 15, y);
+                doc.setTextColor(0, 0, 0);
+                y += 10;
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                
+                categoryData.questions.forEach((question) => {
+                    // Vérifier si on doit créer une nouvelle page
+                    if (y > pageHeight - 20) {
+                        doc.addPage();
+                        y = 20;
+                    }
+                    
+                    const isChecked = checkedQuestions.has(questionIndex);
+                    const color = isChecked ? [16, 185, 129] : [239, 68, 68];
+                    
+                    // Dessiner un cercle coloré (plus gros et mieux aligné)
+                    doc.setFillColor(...color);
+                    doc.circle(13, y - 1.5, 2, 'F'); // Cercle rempli de rayon 2mm, aligné verticalement
+                    
+                    // Dessiner le texte de la question
+                    doc.setTextColor(0, 0, 0);
+                    doc.setFont(undefined, 'normal');
+                    
+                    const splitQuestion = doc.splitTextToSize(`Q${questionIndex + 1}: ${question}`, 175);
+                    doc.text(splitQuestion, 20, y);
+                    y += (splitQuestion.length * 5) + 3;
+                    
+                    questionIndex++;
+                });
+                
+                y += 5; // Espace entre catégories
+            });
+            
+            // ========================================
+            // FOOTER SUR TOUTES LES PAGES
+            // ========================================
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(128, 128, 128);
+                doc.text(`Page ${i} / ${pageCount}`, 195, 287, { align: 'right' });
+                doc.text(`Document généré automatiquement - MODE 83 - ${new Date().toLocaleDateString('fr-FR')}`, 15, 287);
+            }
+            
+            // ========================================
+            // SAUVEGARDER
+            // ========================================
+            const nomFichier = `Evaluation_REMN_2LEDs_${candidatNom.replace(/\s+/g, '_')}_${dateEval}.pdf`;
+            doc.save(nomFichier);
+        }
+        
+        // ========================================
+        // FONCTION : FORMATER DATE
+        // ========================================
+        function formatDate(dateString) {
+            if (!dateString || dateString === 'Non renseigné') return dateString;
+            const date = new Date(dateString + 'T00:00:00');
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('fr-FR', options);
+        }
+        
+        // ========================================
+        // INITIALISATION AU CHARGEMENT
+        // ========================================
+        window.addEventListener('DOMContentLoaded', initialiser);
+
+        /* =======================================================
+   BOUTON RETOUR HAUT — EFFET ASCENSEUR PREMIUM
+   ======================================================= */
+const btnTop = document.getElementById("btnTop");
+
+// Affiche le bouton après un certain scroll
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+        btnTop.classList.add("show");
+    } else {
+        btnTop.classList.remove("show");
+    }
+});
+
+// Effet ascenseur super doux
+btnTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+    </script>
+
+
+</body>
+</html>
